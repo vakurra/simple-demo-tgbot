@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:17-alpine
-    container_name: kolodki_shop_bot_db
+    container_name: simple128_bot_db
     restart: unless-stopped
 
     environment:
@@ -10,7 +10,7 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
 
     volumes:
-      - kolodki_shop_postgres_data:/var/lib/postgresql/data
+      - simple128_bot_postgres_data:/var/lib/postgresql/data
 
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
@@ -20,7 +20,7 @@ services:
 
   bot:
     build: .
-    container_name: kolodki_shop
+    container_name: simple128_bot
     restart: unless-stopped
 
     env_file:
@@ -33,4 +33,4 @@ services:
         condition: service_healthy
 
 volumes:
-  kolodki_shop_postgres_data:
+  simple128_bot_postgres_data:
