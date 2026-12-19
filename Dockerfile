@@ -5,10 +5,10 @@ ENV PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
-COPY requirements.dev.txt .
+COPY requirements.txt .
 
-RUN pip install --no-cache-dir -r requirements.dev.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-CMD ["python", "main.py"]
+CMD ["sh", "-c", "alembic upgrade head && exec python main.py"]
